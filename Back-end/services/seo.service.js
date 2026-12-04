@@ -37,7 +37,7 @@ const generateMetaTags = (data) => {
  * @param {string} baseUrl - Site base URL
  * @returns {string} XML string
  */
-const generateSitemap = (articles, baseUrl = 'https://consultoriaatlob.pe') => {
+const generateSitemap = (articles, baseUrl = 'https://atlobconsultores.com') => {
   const staticPages = [
     { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/servicios.html`, priority: '0.9', changefreq: 'weekly' },
@@ -50,6 +50,7 @@ const generateSitemap = (articles, baseUrl = 'https://consultoriaatlob.pe') => {
     { loc: `${baseUrl}/revista/laboral.html`, priority: '0.85', changefreq: 'weekly' },
     { loc: `${baseUrl}/politica-de-privacidad.html`, priority: '0.5', changefreq: 'monthly' },
     { loc: `${baseUrl}/terminos-y-condiciones.html`, priority: '0.5', changefreq: 'monthly' },
+    { loc: `${baseUrl}/libro-de-reclamaciones.html`, priority: '0.5', changefreq: 'monthly' },
   ];
 
   const staticXml = staticPages.map(page => `
@@ -81,7 +82,7 @@ ${articlesXml}
  * @param {string} baseUrl
  * @returns {string}
  */
-const generateRSSFeed = (articles, baseUrl = 'https://consultoriaatlob.pe') => {
+const generateRSSFeed = (articles, baseUrl = 'https://atlobconsultores.com') => {
   const items = articles.map(article => `
     <item>
       <title><![CDATA[${article.title}]]></title>
@@ -90,7 +91,7 @@ const generateRSSFeed = (articles, baseUrl = 'https://consultoriaatlob.pe') => {
       <pubDate>${new Date(article.publishedAt || article.createdAt || Date.now()).toUTCString()}</pubDate>
       <guid isPermaLink="true">${baseUrl}/revista/articulo.html?slug=${article.slug}</guid>
       <category>${article.category ? article.category.name : 'General'}</category>
-      <author>contacto@atlob.pe (Consultoría ATLOB)</author>
+      <author>atlobconsultores@gmail.com (Atlob Consultores)</author>
     </item>`).join('');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -100,7 +101,7 @@ const generateRSSFeed = (articles, baseUrl = 'https://consultoriaatlob.pe') => {
     <link>${baseUrl}/revista/index.html</link>
     <description>Publicaciones sobre análisis fiscal, asientos contables del PCGE, NIIF, cronogramas SUNAT y gestión laboral en el Perú.</description>
     <language>es-PE</language>
-    <copyright>© 2026 Consultoría ATLOB S.A.C.</copyright>
+    <copyright>© 2026 Atlob Consultores — Joseph Jimmy Mayta Carhuancho</copyright>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml"/>
     ${items}

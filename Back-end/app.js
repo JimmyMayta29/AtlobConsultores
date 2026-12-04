@@ -34,16 +34,23 @@ app.use(compression({
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
   contentSecurityPolicy: false,
-  xFrameOptions: false,
+  xFrameOptions: { action: 'sameorigin' },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 }));
 
-app.use((req, res, next) => {
-  res.removeHeader('X-Frame-Options');
-  next();
-});
+const allowedOrigins = new Set([
+  'https://atlobconsultores.com',
+  'https://www.atlobconsultores.com',
+  env.FRONTEND_URL,
+].filter(Boolean));
 
 app.use(cors({
-  origin: true,
+  origin: (origin, callback) => {
+    if (!origin || env.NODE_ENV !== 'production' || allowedOrigins.has(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origen no permitido por CORS'));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],

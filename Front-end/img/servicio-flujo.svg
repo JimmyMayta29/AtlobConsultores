@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
-  <title id="title">Vista demostrativa de flujo de caja a seis meses</title>
-  <desc id="desc">Línea con área ilustrativa para planificar el flujo de caja a seis meses. No contiene importes ni proyecciones reales.</desc>
+  <title id="title">Gráfico de flujo de caja</title>
+  <desc id="desc">Visualización del flujo de caja en un horizonte de seis meses.</desc>
   <rect width="640" height="400" fill="#eef2f8"/>
   <rect x="18" y="18" width="604" height="364" rx="22" fill="#ffffff" stroke="#dce5ef"/>
   <g font-family="Outfit, Arial, sans-serif">
     <text x="44" y="68" fill="#0f3d66" font-size="27" font-weight="700">Flujo de caja</text>
     <text x="44" y="98" fill="#5c6f89" font-size="17">Una visión de liquidez a seis meses</text>
-    <rect x="431" y="42" width="165" height="30" rx="15" fill="#fff4ce"/>
-    <text x="513.5" y="62" text-anchor="middle" fill="#0f3d66" font-size="15" font-weight="600">Vista demostrativa</text>
     <g fill="none" stroke="#e6edf4" stroke-width="1.5">
       <path d="M48 144H592M48 196H592M48 248H592M48 300H592"/>
     </g>
@@ -21,6 +19,5 @@
     <g fill="#5c6f89" font-size="17" text-anchor="middle">
       <text x="52" y="326">Mes 1</text><text x="158" y="326">Mes 2</text><text x="266" y="326">Mes 3</text><text x="374" y="326">Mes 4</text><text x="482" y="326">Mes 5</text><text x="588" y="326">Mes 6</text>
     </g>
-    <text x="320" y="362" text-anchor="middle" fill="#5c6f89" font-size="16">Escenario ilustrativo · sin importes reales</text>
   </g>
 </svg>

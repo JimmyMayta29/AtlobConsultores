@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Empresas comunales y agropecuarias</title>
+  <desc id="desc">Paisaje de montañas y campos del centro del Perú, con manos que representan el trabajo colaborativo.</desc>
+  <rect width="640" height="400" fill="#f5f3ed"/>
+  <circle cx="471" cy="100" r="42" fill="#f2b705" opacity=".7"/>
+  <g fill="none" stroke="#0f3d66" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 183L153 79L233 160L313 59L442 184L507 125L596 191M128 103L153 125L178 107M286 90L314 112L338 83"/>
+    <path d="M44 205C129 185 213 195 294 208C374 222 477 209 597 193M45 226C142 211 221 221 283 234M389 238C460 232 526 225 598 227"/>
+    <path d="M67 201L59 226M117 196L111 220M167 198L166 222M219 204L223 228M460 212L473 229M511 206L531 226M563 198L587 227"/>
+    <path d="M62 307L128 269L196 291L231 270C243 263 253 267 260 276L278 294M73 341L143 311L173 322C186 327 198 327 209 321L253 297"/>
+    <path d="M576 306L518 269L459 284L409 265C396 259 384 265 379 277L353 303M563 341L503 312L466 327C454 332 442 329 428 321L389 301"/>
+    <path d="M208 321L266 349C275 353 283 352 289 345M227 307L288 337C300 343 310 338 311 330M245 293L308 323C319 328 328 324 330 315M262 280L328 308C338 313 348 308 349 299"/>
+    <path d="M259 277L291 258C301 251 312 249 323 253L365 270C375 274 379 285 372 292C365 300 355 298 346 295L316 283L301 295C290 304 278 302 269 294"/>
+    <path d="M105 283L123 323M523 283L507 324"/>
+  </g>
+  <path d="M171 364C237 377 339 380 419 363" fill="none" stroke="#f2b705" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Revista ATLOB — Soluciones Contables y Normativa SUNAT</title>
+    <link>https://atlobconsultores.com/revista/index.html</link>
+    <description>Publicaciones sobre análisis fiscal, asientos contables del PCGE, NIIF, cronogramas SUNAT y gestión laboral en el Perú.</description>
+    <language>es-PE</language>
+    <copyright>© 2026 Atlob Consultores — Joseph Jimmy Mayta Carhuancho</copyright>
+    <lastBuildDate>Thu, 03 Dec 2026 22:30:00 -0500</lastBuildDate>
+    <atom:link href="https://atlobconsultores.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title><![CDATA[Cronograma de Vencimientos SUNAT 2026]]></title>
+      <link>https://atlobconsultores.com/revista/posts/cronograma-vencimientos-sunat-2026.html</link>
+      <description><![CDATA[Recomendaciones prácticas para cumplir puntualmente con la declaración del IGV y Renta mensual según el último dígito de tu RUC y el cronograma oficial de SUNAT.]]></description>
+      <pubDate>Mon, 20 Apr 2026 00:00:00 -0500</pubDate>
+      <guid isPermaLink="true">https://atlobconsultores.com/revista/posts/cronograma-vencimientos-sunat-2026.html</guid>
+      <category>Tributario</category>
+    </item>
+    <item>
+      <title><![CDATA[Asiento Contable por Compra de Computadora (Laptop)]]></title>
+      <link>https://atlobconsultores.com/revista/posts/asiento-contable-compra-computadora.html</link>
+      <description><![CDATA[Guía paso a paso para el registro contable de adquisición de equipos informáticos, análisis de activo fijo vs gasto según el PCGE y el Reglamento de la LIR.]]></description>
+      <pubDate>Tue, 14 Apr 2026 00:00:00 -0500</pubDate>
+      <guid isPermaLink="true">https://atlobconsultores.com/revista/posts/asiento-contable-compra-computadora.html</guid>
+      <category>Contabilidad</category>
+    </item>
+    <item>
+      <title><![CDATA[Auditoría Tributaria Preventiva: Inconsistencias Frecuentes en el SIRE SUNAT]]></title>
+      <link>https://atlobconsultores.com/revista/articulo.html?slug=auditoria-tributaria-preventiva-sire-sunat</link>
+      <description><![CDATA[Detecta y corrige discrepancias entre el RVIE/RCE del SIRE y tu contabilidad antes de que la SUNAT emita cartas inductivas.]]></description>
+      <pubDate>Thu, 02 Apr 2026 00:00:00 -0500</pubDate>
+      <guid isPermaLink="true">https://atlobconsultores.com/revista/articulo.html?slug=auditoria-tributaria-preventiva-sire-sunat</guid>
+      <category>Auditoría</category>
+    </item>
+  </channel>
+</rss>

@@ -80,12 +80,11 @@ async function initRevistaIndex() {
         `;
 
         const response = await atlobApi.getArticles();
-        if (!response.success || !response.data) {
-            grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; padding: 40px 0;">No hay artículos disponibles en este momento.</p>';
-            return;
+        if (!response.success || !response.data || (Array.isArray(response.data) && response.data.length === 0) || (response.data.articles && response.data.articles.length === 0)) {
+            allArticlesCache = getFallbackArticlesList();
+        } else {
+            allArticlesCache = response.data.articles || response.data || [];
         }
-
-        allArticlesCache = response.data.articles || response.data || [];
 
         if (allArticlesCache.length === 0) {
             grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; padding: 40px 0;">Aún no se han publicado artículos.</p>';
@@ -431,13 +430,16 @@ async function renderSingleArticle() {
 
     try {
         const response = await atlobApi.getArticleBySlug(slug);
-        
-        if (!response.success || !response.data) {
-            document.querySelector('.article-body').innerHTML = '<h2>Artículo no encontrado</h2><p>Es posible que haya sido eliminado o no exista.</p>';
-            return;
+        let article = (response && response.success && response.data) ? response.data : null;
+
+        if (!article) {
+            article = getFallbackArticlesList().find(item => item.slug === slug) || null;
         }
 
-        const article = response.data;
+        if (!article) {
+            document.querySelector('.article-body').innerHTML = '<h2>Artículo no encontrado</h2><p>Es posible que haya sido eliminado o no exista. <a href="/revista/index.html">Volver a la Revista ATLOB</a>.</p>';
+            return;
+        }
         
         // Rellenar cabecera
         const header = document.querySelector('.article-header');
@@ -458,12 +460,12 @@ async function renderSingleArticle() {
             name: 'Equipo Editorial ATLOB',
             role: 'Consultores Contables & Tributarios',
             avatar: '/img/avatar-default.svg',
-            bio: 'Contadores Públicos Colegiados con amplia experiencia en normativa SUNAT, planeamiento tributario y aplicación práctica del PCGE y NIIF.'
+            bio: 'Especialistas en contabilidad y tributación con experiencia en normativa SUNAT, orden contable y aplicación práctica del PCGE y NIIF.'
         };
         const authorName = author.name || 'Consultor ATLOB';
         const authorRole = author.role || 'Especialista Tributario y Contable';
         const authorAvatar = author.avatar || '/img/avatar-default.svg';
-        const authorBio = author.bio || 'Contador Público Colegiado con sólida trayectoria en asesoría contable empresarial, auditoría preventiva y liquidación de impuestos en el Perú.';
+        const authorBio = author.bio || 'Especialista con trayectoria en asesoría contable empresarial, gestión preventiva y liquidación de impuestos en el Perú.';
         
         // Meta info header
         const metaSpans = document.querySelectorAll('.article-meta span:not(.divider)');
@@ -539,12 +541,18 @@ function getFallbackArticlesList() {
     return [
         {
             id: 1,
-            title: 'Nuevo Cronograma de Vencimientos SUNAT 2026',
+            title: 'Cronograma de Vencimientos SUNAT 2026',
             slug: 'cronograma-vencimientos-sunat-2026',
-            excerpt: 'Revisa las fechas críticas para la declaración del IGV y Renta mensual según el último dígito de tu RUC. Evita multas innecesarias.',
+            excerpt: 'Recomendaciones prácticas para cumplir puntualmente con la declaración del IGV y Renta mensual según el último dígito de tu RUC y el cronograma oficial de SUNAT.',
+            contentHtml: `<p>La administración tributaria publica anualmente en su portal institucional el cronograma oficial de obligaciones mensuales (PDT 621 / Declara Fácil) según el último dígito del RUC.</p>
+<h2>1. Fechas para Buenos Contribuyentes</h2>
+<p>Si tu empresa cuenta con la condición de Buen Contribuyente o UESP, dispones de una fecha especial extendida en el cronograma oficial de SUNAT.</p>
+<h2>2. Recomendaciones de Atlob Consultores</h2>
+<p>Para evitar contingencias con el sistema <strong>SIRE</strong> (Sistema Integrado de Registros Electrónicos), recomendamos conciliar tus comprobantes de compras y ventas al menos 48 horas antes del vencimiento.</p>
+<p>Consulta el cronograma oficial directamente en <a href="https://www.sunat.gob.pe/orientacion/cronogramas/2026/cObligacionMensual2026.html" target="_blank" rel="noopener noreferrer">SUNAT — Cronograma de Obligaciones Mensuales 2026</a>.</p>`,
             featuredImage: '/img/tech_cloud_1775951834123.png',
             thumbnailImage: '/img/tech_cloud_1775951834123.png',
-            readTime: 8,
+            readTime: 4,
             categoryId: 1,
             category: { id: 1, name: 'Tributario', slug: 'tributario', color: '#2563eb' },
             tags: [{ slug: 'sunat', name: 'SUNAT' }, { slug: 'igv', name: 'IGV' }, { slug: 'multas', name: 'Multas' }],
@@ -554,7 +562,11 @@ function getFallbackArticlesList() {
             id: 2,
             title: 'Asiento Contable por Compra de Computadora (Laptop)',
             slug: 'asiento-contable-compra-computadora',
-            excerpt: 'Guía paso a paso para el registro contable de adquisición de equipos informáticos, análisis de activo fijo vs gasto según el PCGE.',
+            excerpt: 'Guía paso a paso para el registro contable de adquisición de equipos informáticos, análisis de activo fijo vs gasto según el PCGE y el Reglamento de la LIR.',
+            contentHtml: `<p>La adquisición de equipos de cómputo requiere evaluar si corresponde registrarlo como activo fijo (Propiedad, Planta y Equipo - cuenta 336) o como gasto del periodo según el artículo 23° del Reglamento de la Ley del Impuesto a la Renta (límite referencial de 1/4 de UIT).</p>
+<h2>Tratamiento Contable y Tributario</h2>
+<p>Para bienes que superan el cuarto de UIT y tienen vida útil mayor a un año, el registro inicial utiliza la cuenta <strong>3361 Equipos de procesamiento de información</strong>, el crédito fiscal en la <strong>4011 IGV</strong> y la obligación en la <strong>4654 Propiedad, planta y equipo</strong>.</p>
+<p><a href="/revista/posts/asiento-contable-compra-computadora.html">Ver caso práctico completo con tabla de asientos contables →</a></p>`,
             featuredImage: '/img/tech_automation_1775951818804.png',
             thumbnailImage: '/img/tech_automation_1775951818804.png',
             readTime: 6,
@@ -565,9 +577,15 @@ function getFallbackArticlesList() {
         },
         {
             id: 3,
-            title: 'Reforma Tributaria 2026: Cambios Clave en IGV y Bancarización',
+            title: 'Bancarización y Medios de Pago: Cuidados para el Crédito Fiscal IGV',
             slug: 'reforma-tributaria-igv-bancarizacion-2026',
-            excerpt: 'Conoce los nuevos criterios de la SUNAT sobre bancarización obligatoria y los requisitos para no perder el crédito fiscal del IGV.',
+            excerpt: 'Conoce los criterios vigentes sobre bancarización obligatoria y los requisitos para no perder el crédito fiscal del IGV ni la deducibilidad del gasto.',
+            contentHtml: `<p>Conforme a la Ley para la Lucha contra la Evasión y para la Formalización de la Economía (TUO D.S. N° 150-2007-EF y modificatorias), toda obligación igual o superior a <strong>S/ 2,000 o US$ 500</strong> debe cancelarse utilizando medios de pago del sistema financiero.</p>
+<h2>Requisitos para sustentar costo, gasto y crédito fiscal</h2>
+<ul>
+<li>Utilizar transferencias, depósitos en cuenta, cheques no negociables o tarjetas a nombre del proveedor.</li>
+<li>Conservar el comprobante bancario vinculado cronológicamente al registro de compras electrónico en el SIRE.</li>
+</ul>`,
             featuredImage: '/img/tech_intelligence_1775951847405.png',
             thumbnailImage: '/img/tech_intelligence_1775951847405.png',
             readTime: 5,
@@ -581,6 +599,13 @@ function getFallbackArticlesList() {
             title: 'Cierre Contable Anual y Conciliación con el Balance de Comprobación',
             slug: 'cierre-contable-balance-comprobacion',
             excerpt: 'Guía metodológica para elaborar el balance de comprobación y formular los asientos de cierre contable conforme al PCGE.',
+            contentHtml: `<p>El proceso de cierre del ejercicio económico requiere conciliar los saldos de mayor y auxiliares, ajustar diferencias de cambio (NIC 21) y validar las provisiones de cobranza dudosa y depreciación antes de formular los estados financieros.</p>
+<h2>Pasos clave del cierre</h2>
+<ol>
+<li>Conciliación bancaria y verificación de detracciones pendientes.</li>
+<li>Validación de existencias y costo de ventas (NIC 2).</li>
+<li>Asientos de traslado de saldos de las cuentas de resultados (elementos 6, 7 y 8) hacia la cuenta 59.</li>
+</ol>`,
             featuredImage: '/img/tech_security_1775951860932.png',
             thumbnailImage: '/img/tech_security_1775951860932.png',
             readTime: 7,
@@ -593,7 +618,14 @@ function getFallbackArticlesList() {
             id: 5,
             title: 'Cálculo de Beneficios Sociales: CTS y Gratificaciones en MYPE y Régimen General',
             slug: 'calculo-beneficios-sociales-cts-gratificaciones',
-            excerpt: 'Aprende a liquidar la CTS y gratificaciones con fórmulas prácticas y diferencias clave entre Micro, Pequeña y Gran Empresa.',
+            excerpt: 'Aprende a liquidar la CTS y gratificaciones con criterios prácticos y diferencias clave entre Micro, Pequeña y Gran Empresa.',
+            contentHtml: `<p>Liquidar correctamente la Compensación por Tiempo de Servicios (CTS) y las gratificaciones legales evita contingencias ante SUNAFIL y asegura una gestión ordenada en PLAME.</p>
+<h2>Diferencias según régimen laboral</h2>
+<ul>
+<li><strong>Régimen General:</strong> Gratificación íntegra (julio y diciembre) más bonificación extraordinaria y CTS equivalente a un sueldo al año.</li>
+<li><strong>Pequeña Empresa (REMYPE):</strong> Medio sueldo por concepto de gratificación y 15 remuneraciones diarias por año de servicios en CTS (tope 90 remuneraciones).</li>
+<li><strong>Microempresa (REMYPE):</strong> No obliga el pago de CTS ni gratificaciones legales, correspondiendo 15 días de descanso vacacional.</li>
+</ul>`,
             featuredImage: '/img/hero_services_1775954528898.png',
             thumbnailImage: '/img/hero_services_1775954528898.png',
             readTime: 6,
@@ -607,6 +639,13 @@ function getFallbackArticlesList() {
             title: 'Auditoría Tributaria Preventiva: Inconsistencias Frecuentes en el SIRE SUNAT',
             slug: 'auditoria-tributaria-preventiva-sire-sunat',
             excerpt: 'Detecta y corrige discrepancias entre el RVIE/RCE del SIRE y tu contabilidad antes de que la SUNAT emita cartas inductivas.',
+            contentHtml: `<p>El Sistema Integrado de Registros Electrónicos (SIRE) permite a la SUNAT contrastar en línea los comprobantes de pago electrónicos contra las declaraciones mensuales en PDT 621 / Declara Fácil.</p>
+<h2>Inconsistencias frecuentes a revisar</h2>
+<ul>
+<li>Notas de crédito de periodos anteriores no reflejadas correctamente en la propuesta del RVIE.</li>
+<li>Comprobantes de compras pagados sin medio de pago bancarizado cuando superan S/ 2,000 o US$ 500.</li>
+<li>Diferencias entre el tipo de cambio de emisión y el de anotación en operaciones en moneda extranjera.</li>
+</ul>`,
             featuredImage: '/img/hero_about_us_1775954475087.png',
             thumbnailImage: '/img/hero_about_us_1775954475087.png',
             readTime: 5,

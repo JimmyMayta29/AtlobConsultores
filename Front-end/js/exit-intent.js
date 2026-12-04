@@ -70,7 +70,7 @@
 
             <div class="exit-modal-footer">
               <span class="exit-footer-shield">
-                <i class="fas fa-shield-alt"></i> 100% libre de spam. Puedes cancelar tu suscripción con un clic.
+                <i class="fas fa-shield-alt"></i> Al suscribirte aceptas la <a href="/politica-de-privacidad.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Política de Privacidad</a>. Sin spam y con baja en un clic.
               </span>
             </div>
           </div>
@@ -138,21 +138,41 @@
         feedback.textContent = 'Procesando suscripción...';
 
         try {
+          let ok = false;
+          let msg = '¡Excelente! Te hemos enviado la confirmación y las guías a tu correo.';
           const res = await fetch('/api/newsletter/subscribe', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, source: 'exit_intent_modal' }),
           });
-          const data = await res.json();
+          if (res.status === 404 || res.status === 405) {
+            const fbRes = await fetch('https://formsubmit.co/ajax/atlobconsultores@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                _subject: `Nueva suscripción Guía SUNAT ATLOB: ${email}`,
+                _captcha: 'false',
+                Correo_Suscriptor: email,
+                Origen: 'exit_intent_modal',
+                Consentimiento_Privacidad: 'Aceptado desde https://atlobconsultores.com',
+              }),
+            });
+            const fbData = await fbRes.json();
+            ok = fbRes.ok && fbData.success !== false && fbData.success !== 'false';
+          } else {
+            const data = await res.json();
+            ok = res.ok && data.success;
+            if (data.message) msg = data.message;
+          }
 
-          if (res.ok && data.success) {
+          if (ok) {
             feedback.className = 'exit-feedback success';
-            feedback.textContent = '¡Excelente! Te hemos enviado la confirmación y las guías a tu correo.';
+            feedback.textContent = msg;
             try { localStorage.setItem('atlob_subscribed', 'true'); } catch (e) {}
             setTimeout(() => closeModal(), 3000);
           } else {
             feedback.className = 'exit-feedback error';
-            feedback.textContent = data.message || 'Ocurrió un error. Intente nuevamente.';
+            feedback.textContent = 'Ocurrió un error. Intente nuevamente.';
           }
         } catch (err) {
           feedback.className = 'exit-feedback error';

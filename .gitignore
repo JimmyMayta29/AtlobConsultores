@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+Back-end/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Runtime logs & local databases
+*.log
+logs/
+Back-end/logs/*.log
+Back-end/database/*.sqlite
+
+# User uploads (keep .gitkeep)
+Back-end/uploads/articles/*
+Back-end/uploads/thumbnails/*
+!Back-end/uploads/articles/.gitkeep
+!Back-end/uploads/thumbnails/.gitkeep
+
+# Local recordings, IDE & build artifacts
+recordings/
+.aistudio/
+.wrangler/
+.DS_Store
+Thumbs.db

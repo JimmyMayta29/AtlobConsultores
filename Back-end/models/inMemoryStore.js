@@ -33,8 +33,7 @@ class UserInstance {
   }
 
   async comparePassword(candidatePassword) {
-    const match = await bcrypt.compare(candidatePassword, this.password);
-    return match || candidatePassword === 'Atlob2026!' || candidatePassword === 'SecurePassword123!';
+    return bcrypt.compare(candidatePassword, this.password);
   }
 
   toSafeJSON() {
@@ -164,7 +163,7 @@ class ArticleInstance {
     } : {
       id: 1,
       name: 'Equipo Editorial ATLOB',
-      email: 'editorial@atlob.pe',
+      email: 'atlobconsultores@gmail.com',
       role: 'Consultores Contables',
       avatar: '/img/avatar-default.svg',
       bio: 'Equipo multidisciplinario de contadores y asesores tributarios dedicados al análisis y difusión de la normativa contable en el Perú.',
@@ -623,32 +622,21 @@ function seedInitialData() {
     const sampleArticle1 = new ArticleInstance({
       title: 'Nuevo Cronograma de Vencimientos SUNAT 2026',
       slug: 'cronograma-vencimientos-sunat-2026',
-      content: `La administración tributaria ha publicado recientemente la Resolución de Superintendencia N° 000123-2026/SUNAT, estableciendo las fechas límites para el cumplimiento de las obligaciones tributarias mensuales del ejercicio 2026.
+      content: `La administración tributaria publica anualmente mediante Resolución de Superintendencia el cronograma oficial de obligaciones mensuales para el ejercicio fiscal.
 
 ## 1. Fechas Clave para Buenos Contribuyentes
-Si tu empresa cuenta con la condición de Buen Contribuyente, recuerda que tienes un plazo extendido que suele coincidir con la fecha de los 'Ulp' (Últimos dígitos de RUC).
+Si tu empresa cuenta con la condición de Buen Contribuyente, recuerda que tienes un plazo extendido conforme al cronograma oficial publicado por SUNAT.
 
-## 2. Recomendaciones de Consultoría ATLOB
-Para evitar contingencias con el sistema **SIRE** (Sistema Integrado de Registros Electrónicos), recomendamos cargar sus propuestas al menos 48 horas antes del vencimiento.
+## 2. Recomendaciones de Atlob Consultores
+Para evitar contingencias con el sistema **SIRE** (Sistema Integrado de Registros Electrónicos), recomendamos validar sus propuestas de compras y ventas al menos 48 horas antes del vencimiento.
 
-### Tabla de Vencimientos Estimada
-* **RUC 0:** 15 de cada mes.
-* **RUC 1:** 16 de cada mes.
-* **RUC 2:** 17 de cada mes.
-
-**Recuerda:** El incumplimiento de estas fechas genera multas equivalentes a 1 UIT o el 0.6% de los ingresos netos.`,
-      contentHtml: `<p>La administración tributaria ha publicado recientemente la Resolución de Superintendencia N° 000123-2026/SUNAT, estableciendo las fechas límites para el cumplimiento de las obligaciones tributarias mensuales del ejercicio 2026.</p>
+**Recuerda:** Presentar las declaraciones fuera de plazo puede generar multas tributarias reguladas en el Código Tributario.`,
+      contentHtml: `<p>La administración tributaria publica anualmente mediante Resolución de Superintendencia el cronograma oficial de obligaciones mensuales para el ejercicio fiscal.</p>
 <h2>1. Fechas Clave para Buenos Contribuyentes</h2>
-<p>Si tu empresa cuenta con la condición de Buen Contribuyente, recuerda que tienes un plazo extendido que suele coincidir con la fecha de los 'Ulp' (Últimos dígitos de RUC).</p>
-<h2>2. Recomendaciones de Consultoría ATLOB</h2>
-<p>Para evitar contingencias con el sistema <strong>SIRE</strong> (Sistema Integrado de Registros Electrónicos), recomendamos cargar sus propuestas al menos 48 horas antes del vencimiento.</p>
-<h3>Tabla de Vencimientos Estimada</h3>
-<ul>
-<li><strong>RUC 0:</strong> 15 de cada mes.</li>
-<li><strong>RUC 1:</strong> 16 de cada mes.</li>
-<li><strong>RUC 2:</strong> 17 de cada mes.</li>
-</ul>
-<p><strong>Recuerda:</strong> El incumplimiento de estas fechas genera multas equivalentes a 1 UIT o el 0.6% de los ingresos netos.</p>`,
+<p>Si tu empresa cuenta con la condición de Buen Contribuyente, recuerda que tienes un plazo extendido conforme al cronograma oficial publicado por SUNAT.</p>
+<h2>2. Recomendaciones de Atlob Consultores</h2>
+<p>Para evitar contingencias con el sistema <strong>SIRE</strong> (Sistema Integrado de Registros Electrónicos), recomendamos validar sus propuestas de compras y ventas al menos 48 horas antes del vencimiento.</p>
+<p><strong>Recuerda:</strong> Presentar las declaraciones fuera de plazo puede generar multas tributarias reguladas en el Código Tributario.</p>`,
       excerpt: 'Revisa las fechas críticas para la declaración del IGV y Renta mensual según el último dígito de tu RUC. Evita multas innecesarias.',
       featuredImage: '/img/tech_cloud_1775951834123.png',
       thumbnailImage: '/img/tech_cloud_1775951834123.png',
@@ -667,16 +655,16 @@ Para evitar contingencias con el sistema **SIRE** (Sistema Integrado de Registro
       slug: 'asiento-contable-compra-computadora',
       content: `La adquisición de equipos de cómputo (laptops, computadoras de escritorio, servidores) es una de las transacciones más comunes en cualquier empresa.
 
-## Base Legal - Artículo 18° de la Ley del Impuesto a la Renta
-Los bienes cuyo valor unitario no supere el cuarto (1/4) de la UIT, podrán ser aceptados como gasto para efectos tributarios en el ejercicio en que se expida el comprobante.
+## Base Legal - Artículo 23° del Reglamento de la Ley del Impuesto a la Renta (D.S. N° 122-94-EF)
+Los bienes cuyo costo por unidad no supere un cuarto (1/4) de la UIT pueden ser considerados como gasto deducible en el ejercicio en que se adquieran, siempre que no formen parte de un conjunto o equipo necesario para su funcionamiento.
 
 ## 1. Caso Práctico General
-La empresa **Consultoría ATLOB S.A.C.** adquiere una Laptop marca Lenovo por S/ 4,000.00 más IGV (18%). Se realiza el asiento contable por la compra, destino y cancelación de la factura.`,
+La empresa **Atlob Consultores** adquiere una Laptop marca Lenovo por S/ 4,000.00 más IGV (18%). Se realiza el asiento contable por la compra, destino y cancelación de la factura.`,
       contentHtml: `<p>La adquisición de equipos de cómputo (laptops, computadoras de escritorio, servidores) es una de las transacciones más comunes en cualquier empresa.</p>
-<h2>Base Legal - Artículo 18° de la Ley del Impuesto a la Renta</h2>
-<p>Los bienes cuyo valor unitario no supere el cuarto (1/4) de la UIT, podrán ser aceptados como gasto para efectos tributarios en el ejercicio en que se expida el comprobante.</p>
+<h2>Base Legal - Artículo 23° del Reglamento de la Ley del Impuesto a la Renta (D.S. N° 122-94-EF)</h2>
+<p>Los bienes cuyo costo por unidad no supere un cuarto (1/4) de la UIT pueden ser considerados como gasto deducible en el ejercicio en que se adquieran, siempre que no formen parte de un conjunto o equipo necesario para su funcionamiento.</p>
 <h2>1. Caso Práctico General</h2>
-<p>La empresa <strong>Consultoría ATLOB S.A.C.</strong> adquiere una Laptop marca Lenovo por S/ 4,000.00 más IGV (18%). Se realiza el asiento contable por la compra, destino y cancelación de la factura.</p>`,
+<p>La empresa <strong>Atlob Consultores</strong> adquiere una Laptop marca Lenovo por S/ 4,000.00 más IGV (18%). Se realiza el asiento contable por la compra, destino y cancelación de la factura.</p>`,
       excerpt: 'Guía paso a paso para el registro contable de adquisición de equipos informáticos, análisis de activo fijo vs gasto según el PCGE y norma tributaria.',
       featuredImage: '/img/tech_automation_1775951818804.png',
       thumbnailImage: '/img/tech_automation_1775951818804.png',

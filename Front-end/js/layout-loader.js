@@ -48,8 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-    updateCurrentNavigation();
-    initNavigationMenu();
+    initSiteNavigation();
 
     // Auto-initialize article reading progress if on an article page
     if (document.querySelector('.article-view') && typeof window.initArticleReadingProgress === 'function') {
@@ -60,52 +59,197 @@ document.addEventListener("DOMContentLoaded", () => {
     initNewsletterForm();
   });
 
-  function updateCurrentNavigation() {
+  function initSiteNavigation() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const nav = header.querySelector(".site-nav");
+    const toggle = header.querySelector(".site-nav-toggle");
+    const triggers = Array.from(header.querySelectorAll("[data-nav-key]"));
+    const disclosures = triggers.filter(el => el.hasAttribute("aria-controls"));
+    const mobileMedia = window.matchMedia("(max-width: 1080px)");
     const normalizePath = path => path.replace(/index\.html$/, "").replace(/\/$/, "");
-    const currentPath = normalizePath(window.location.pathname);
-    const magazinePath = normalizePath(new URL("revista/", layoutBaseUrl).pathname);
-    document.querySelectorAll(".nav-center a").forEach(link => {
-      const url = new URL(link.href);
-      const linkPath = normalizePath(url.pathname);
-      const samePage = currentPath === linkPath;
-      const isMagazine = linkPath === magazinePath && currentPath.startsWith(magazinePath + "/");
-      const isActive = url.hash ? samePage && url.hash === window.location.hash : samePage || isMagazine;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) link.setAttribute("aria-current", url.hash || isMagazine ? "location" : "page");
-      else link.removeAttribute("aria-current");
-    });
-  }
+    const isHome = normalizePath(window.location.pathname) === normalizePath(new URL("index.html", layoutBaseUrl).pathname);
+    const sections = Array.from(document.querySelectorAll("main [id]")).filter(el => keyForSection(el.id));
+    let mobileOpen = false;
+    let previousOverflow = "";
+    let activeKey = "";
+    let lastScroll = window.scrollY;
+    let framePending = false;
 
-  window.addEventListener("hashchange", updateCurrentNavigation);
+    function keyForSection(id) {
+      if (/^(servicios|outsourcing-contable|declaraciones-sunat|gestion-laboral|auditoria|reportes|reporte-.+|sectores|sector-.+)$/.test(id)) return "servicios";
+      if (["nosotros", "metodologia", "por-que-elegirnos"].includes(id)) return "nosotros";
+      if (id === "revista-recursos") return "recursos";
+      if (id === "contacto") return "contacto";
+      return "";
+    }
 
-  function initNavigationMenu() {
-    const toggle = document.querySelector(".menu-toggle");
-    const menu = document.querySelector(".nav-center");
-    const actions = document.querySelector(".nav-right");
-    if (!toggle || !menu) return;
+    function panelFor(trigger) {
+      return document.getElementById(trigger.getAttribute("aria-controls"));
+    }
 
-    const setOpen = (open) => {
-      toggle.classList.toggle("active", open);
+    function positionIndicator() {
+      if (mobileMedia.matches) return;
+      const target = disclosures.find(el => el.getAttribute("aria-expanded") === "true") || triggers.find(el => el.dataset.navKey === activeKey);
+      header.style.setProperty("--indicator-opacity", target ? "1" : "0");
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const box = header.getBoundingClientRect();
+      header.style.setProperty("--indicator-left", `${rect.left - box.left}px`);
+      header.style.setProperty("--indicator-width", `${rect.width}px`);
+      header.style.setProperty("--indicator-top", `${rect.bottom - box.top + 4}px`);
+      const about = header.querySelector(".site-nav-panel--about");
+      const aboutTrigger = triggers.find(el => el.dataset.navKey === "nosotros");
+      if (about && aboutTrigger) {
+        const left = aboutTrigger.getBoundingClientRect().left - box.left - 24;
+        about.style.left = `${Math.max(0, Math.min(left, box.width - 370))}px`;
+      }
+    }
+
+    function setCurrent(key) {
+      if (activeKey === key) return;
+      activeKey = key;
+      triggers.forEach(el => {
+        const current = el.dataset.navKey === key;
+        el.classList.toggle("is-current", current);
+        if (current) el.setAttribute("aria-current", isHome ? "location" : "page");
+        else el.removeAttribute("aria-current");
+      });
+      positionIndicator();
+    }
+
+    function updateRoute() {
+      if (isHome) setCurrent(keyForSection(window.location.hash.slice(1)));
+      else if (/\/servicios\.html$/.test(window.location.pathname)) setCurrent("servicios");
+      else if (/\/nosotros\.html$/.test(window.location.pathname)) setCurrent("nosotros");
+      else if (/\/contacto\.html$/.test(window.location.pathname)) setCurrent("contacto");
+      else if (window.location.pathname.includes("/revista/") || document.querySelector(".article-view")) setCurrent("recursos");
+    }
+
+    function updateMenuClass() {
+      header.classList.toggle("is-menu-open", mobileOpen || disclosures.some(el => el.getAttribute("aria-expanded") === "true"));
+      header.classList.remove("is-hidden");
+      positionIndicator();
+    }
+
+    function closePanels() {
+      disclosures.forEach(el => {
+        el.setAttribute("aria-expanded", "false");
+        panelFor(el).hidden = true;
+      });
+      updateMenuClass();
+    }
+
+    function setPanel(trigger, open) {
+      disclosures.forEach(el => {
+        const expanded = open && el === trigger;
+        el.setAttribute("aria-expanded", String(expanded));
+        panelFor(el).hidden = !expanded;
+      });
+      updateMenuClass();
+    }
+
+    function setMobile(open, restoreFocus = false) {
+      if (open === mobileOpen) return;
+      if (open) {
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+      } else document.body.style.overflow = previousOverflow;
+      mobileOpen = open;
+      header.classList.toggle("is-mobile-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
-      menu.classList.toggle("active", open);
-      actions?.classList.toggle("active", open);
-    };
+      nav.inert = mobileMedia.matches && !open;
+      nav.setAttribute("aria-hidden", String(mobileMedia.matches && !open));
+      closePanels();
+      if (open) triggers[0].focus();
+      else if (restoreFocus) toggle.focus();
+    }
 
-    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
-    document.addEventListener("click", (event) => {
-      if (event.target.closest(".nav-center a, .nav-right a") || !event.target.closest(".header")) setOpen(false);
+    toggle.addEventListener("click", () => setMobile(!mobileOpen, mobileOpen));
+    disclosures.forEach(trigger => {
+      trigger.addEventListener("click", () => setPanel(trigger, trigger.getAttribute("aria-expanded") !== "true"));
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+
+    header.addEventListener("keydown", event => {
+      const expanded = disclosures.find(el => el.getAttribute("aria-expanded") === "true");
+      if (event.key === "Escape") {
+        if (mobileOpen) { event.preventDefault(); setMobile(false, true); }
+        else if (expanded) { event.preventDefault(); closePanels(); expanded.focus(); }
+        return;
+      }
+      if (event.key === "Tab" && mobileOpen) {
+        const controls = Array.from(header.querySelectorAll('a[href], button:not([disabled])')).filter(el => el.getClientRects().length && !el.closest("[hidden]"));
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        return;
+      }
+      const trigger = event.target.closest("[data-nav-key]");
+      if (!trigger) return;
+      if (disclosures.includes(trigger) && ["ArrowDown", "ArrowUp"].includes(event.key)) {
         event.preventDefault();
-        setOpen(false);
-        toggle.focus();
+        setPanel(trigger, true);
+        const links = panelFor(trigger).querySelectorAll("a[href]");
+        (event.key === "ArrowDown" ? links[0] : links[links.length - 1]).focus();
+      } else if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        const index = triggers.indexOf(trigger);
+        const next = { ArrowRight: (index + 1) % triggers.length, ArrowLeft: (index + triggers.length - 1) % triggers.length, Home: 0, End: triggers.length - 1 }[event.key];
+        closePanels();
+        triggers[next].focus();
       }
     });
-    window.matchMedia("(max-width: 1080px)").addEventListener("change", (event) => {
-      if (!event.matches) setOpen(false);
+
+    header.addEventListener("click", event => {
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+      const destination = new URL(link.href);
+      const target = normalizePath(destination.pathname) === normalizePath(window.location.pathname) && destination.hash ? document.getElementById(decodeURIComponent(destination.hash.slice(1))) : null;
+      if (mobileOpen) setMobile(false);
+      else closePanels();
+      if (target) requestAnimationFrame(() => { target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }); });
     });
+    document.addEventListener("click", event => { if (!header.contains(event.target)) closePanels(); });
+    header.addEventListener("focusout", () => requestAnimationFrame(() => { if (!mobileOpen && !header.contains(document.activeElement)) closePanels(); }));
+    header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
+    mobileMedia.addEventListener("change", () => {
+      const toggleFocused = document.activeElement === toggle;
+      if (mobileOpen) setMobile(false);
+      closePanels();
+      nav.inert = mobileMedia.matches;
+      nav.setAttribute("aria-hidden", String(mobileMedia.matches));
+      if (!mobileMedia.matches && toggleFocused) triggers[0].focus();
+      positionIndicator();
+    });
+    window.addEventListener("hashchange", updateRoute);
+    window.addEventListener("resize", positionIndicator, { passive: true });
+    if ("ResizeObserver" in window) new window.ResizeObserver(positionIndicator).observe(header);
+    window.addEventListener("scroll", () => {
+      if (framePending) return;
+      framePending = true;
+      requestAnimationFrame(() => {
+        const current = window.scrollY;
+        const focused = header.contains(document.activeElement);
+        const menuOpen = header.classList.contains("is-menu-open");
+        header.classList.toggle("is-scrolled", current > 32);
+        if (current < 120 || focused || menuOpen) header.classList.remove("is-hidden");
+        else if (Math.abs(current - lastScroll) > 6) header.classList.toggle("is-hidden", current > lastScroll && current > 260);
+        if (isHome && sections.length) {
+          const visible = sections.filter(el => !el.closest("[hidden]") && el.getBoundingClientRect().top <= Math.min(180, window.innerHeight * 0.25));
+          setCurrent(visible.length ? keyForSection(visible[visible.length - 1].id) : "");
+        }
+        lastScroll = current;
+        framePending = false;
+      });
+    }, { passive: true });
+
+    nav.inert = mobileMedia.matches;
+    nav.setAttribute("aria-hidden", String(mobileMedia.matches));
+    header.classList.toggle("is-scrolled", window.scrollY > 32);
+    updateRoute();
+    positionIndicator();
   }
 
   function initNewsletterForm() {
@@ -148,18 +292,39 @@ document.addEventListener("DOMContentLoaded", () => {
       showFeedback("info", "Procesando suscripción...");
 
       try {
+        let ok = false;
+        let message = "¡Gracias por suscribirte! Te enviaremos novedades tributarias y contables.";
         const response = await fetch("/api/newsletter/subscribe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, source: "footer_form" })
         });
-        const data = await response.json();
 
-        if (response.ok && data.success) {
-          showFeedback("success", data.message || "¡Gracias por suscribirte al boletín!");
+        if (response.status === 404 || response.status === 405) {
+          const fallbackRes = await fetch("https://formsubmit.co/ajax/atlobconsultores@gmail.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              _subject: `Nueva suscripción Boletín ATLOB: ${email}`,
+              _captcha: "false",
+              Correo_Suscriptor: email,
+              Origen: "footer_form",
+              Consentimiento_Privacidad: "Aceptado desde https://atlobconsultores.com"
+            })
+          });
+          const fallbackData = await fallbackRes.json();
+          ok = fallbackRes.ok && fallbackData.success !== false && fallbackData.success !== "false";
+        } else {
+          const data = await response.json();
+          ok = response.ok && data.success;
+          if (data.message) message = data.message;
+        }
+
+        if (ok) {
+          showFeedback("success", message);
           if (emailInput) emailInput.value = "";
         } else {
-          showFeedback("error", data.message || "No se pudo procesar la suscripción.");
+          showFeedback("error", "No se pudo procesar la suscripción.");
         }
       } catch (err) {
         console.error("Error en suscripción:", err);
@@ -174,12 +339,3 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
-
-/* ================================================
-   HEADER SCROLL EFFECT
-   ================================================ */
-window.addEventListener("scroll", function () {
-  const header = document.querySelector(".header");
-  if (!header) return;
-  header.classList.toggle("scrolled", window.scrollY > 30);
-}, { passive: true });

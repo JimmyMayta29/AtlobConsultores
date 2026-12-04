@@ -1,0 +1,200 @@
+<section class="ed-resources" id="revista-recursos" aria-labelledby="ed-resources-title">
+    <span class="ed-section-anchor" id="recursos" aria-hidden="true"></span>
+    <div class="ed-resources-inner">
+        <header class="ed-resources-heading reveal">
+            <div>
+                <h2 id="ed-resources-title">Recursos Prácticos &amp;<br><em>Calendario Tributario</em></h2>
+                <p>Información contable y tributaria práctica, redactada sin tecnicismos innecesarios para que los emprendedores tomen decisiones con claridad y eviten contingencias con la SUNAT.</p>
+            </div>
+            <a class="ed-resource-text-link" href="/revista/index.html">Ver toda la revista <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <div class="ed-resource-layout">
+            <article class="ed-resource-lead reveal">
+                <a class="ed-resource-photo" href="/revista/articulo.html?slug=auditoria-tributaria-preventiva-sire-sunat" tabindex="-1" aria-hidden="true"><img src="./img/editorial/contabilidad.webp" width="1000" height="667" loading="lazy" decoding="async" alt=""></a>
+                <div class="ed-resource-lead-copy">
+                    <p class="ed-resource-topic">Guía Práctica MYPE <span>5 min de lectura</span></p>
+                    <h3>Errores contables comunes para MYPE</h3>
+                    <p>Compras no bancarizadas, cuentas personales y comprobantes en el SIRE: temas para revisar con tu contador. Consulta las inconsistencias frecuentes del SIRE en nuestra revista.</p>
+                    <a class="ed-resource-text-link" href="/revista/articulo.html?slug=auditoria-tributaria-preventiva-sire-sunat">Leer sobre inconsistencias en el SIRE <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+            <div class="ed-resource-rows">
+                <article class="ed-resource-row reveal">
+                    <p class="ed-resource-topic">Tributario SUNAT <span>3 min de lectura</span></p>
+                    <h3><a href="/revista/posts/cronograma-vencimientos-sunat-2026.html">Cronograma SUNAT del mes</a></h3>
+                    <p>Fechas límite oficiales de vencimiento para la declaración mensual de IGV y Renta según el último dígito del RUC. Evita multas de 1 UIT por omisión o retraso.</p>
+                    <a class="ed-resource-text-link" href="/revista/posts/cronograma-vencimientos-sunat-2026.html">Ver Cronograma <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="ed-resource-row reveal">
+                    <p class="ed-resource-topic">Asesoría Tributaria <span>6 min de lectura</span></p>
+                    <h3>Guía rápida para elegir tu régimen tributario</h3>
+                    <p>Comparativa clara entre Nuevo RUS, RER, Régimen MYPE Tributario (RMT) y Régimen General. Descubre cuál optimiza legalmente el pago de tus impuestos este año.</p>
+                    <a class="ed-resource-text-link" href="/revista/tributario.html">Ver recursos tributarios <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+        </div>
+
+        <nav class="ed-resource-categories" aria-label="Temas de la revista">
+            <span>También puedes leer sobre</span>
+            <a href="/revista/contabilidad.html">Contabilidad</a><a href="/revista/tributario.html">Tributación</a><a href="/revista/laboral.html">Laboral</a><a href="/revista/auditoria.html">Auditoría</a>
+        </nav>
+
+        <div class="ed-ruc-widget reveal" aria-labelledby="ed-ruc-title">
+            <div class="ed-ruc-intro">
+                <svg class="ed-ruc-calendar" viewBox="0 0 70 76" fill="none" aria-hidden="true"><path d="M11 17L58 15L61 65L9 67Z M9 29L59 28M22 8L23 22M46 7L47 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 42L30 50L47 35" stroke="#f2b705" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h3 id="ed-ruc-title">Consulta tu fecha límite de declaración mensual</h3>
+                <p>Haz clic en el último dígito de tu RUC para conocer tu día límite. En Atlob preparamos tu declaración con anticipación al cronograma oficial.</p>
+            </div>
+            <div class="ed-ruc-control">
+                <div class="ruc-digits-selector" role="radiogroup" aria-label="Selecciona el último dígito de tu RUC">
+                    <button type="button" class="ruc-digit-btn is-active" data-digit="0" role="radio" aria-checked="true" tabindex="0">0</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="1" role="radio" aria-checked="false" tabindex="-1">1</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="2" role="radio" aria-checked="false" tabindex="-1">2</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="3" role="radio" aria-checked="false" tabindex="-1">3</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="4" role="radio" aria-checked="false" tabindex="-1">4</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="5" role="radio" aria-checked="false" tabindex="-1">5</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="6" role="radio" aria-checked="false" tabindex="-1">6</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="7" role="radio" aria-checked="false" tabindex="-1">7</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="8" role="radio" aria-checked="false" tabindex="-1">8</button>
+                    <button type="button" class="ruc-digit-btn" data-digit="9" role="radio" aria-checked="false" tabindex="-1">9</button>
+                </div>
+                <div class="ed-ruc-result" aria-live="polite" aria-atomic="true">
+                    <span class="ed-ruc-digit" id="resultDigitBadge" aria-label="Último dígito seleccionado">0</span>
+                    <div>
+                        <p id="resultOfficialDate">Vencimiento oficial para RUC terminado en 0: <strong>consulta el cronograma SUNAT vigente.</strong></p>
+                        <p id="resultAtlobDate">Con Atlob: <strong>preparado con anticipación al vencimiento oficial.</strong></p>
+                    </div>
+                </div>
+                <div class="ed-ruc-actions">
+                    <a class="ed-resource-text-link" href="https://www.sunat.gob.pe/orientacion/cronogramas/2026/cObligacionMensual2026.html" target="_blank" rel="noopener noreferrer">Consultar el cronograma oficial de SUNAT <span aria-hidden="true">↗</span></a>
+                    <a class="ed-resource-text-link" href="/contacto.html#formulario">Delegar mis declaraciones a Atlob <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ed-contact" id="contacto" aria-labelledby="ed-contact-title">
+    <span class="ed-section-anchor" id="location" aria-hidden="true"></span>
+    <div class="ed-contact-inner">
+        <div class="ed-contact-layout">
+            <div class="ed-contact-copy reveal">
+                <h2 id="ed-contact-title">Estamos listos para<br><em>impulsar su empresa.</em></h2>
+                <p class="ed-contact-intro">Brindamos soluciones integrales en Asesoría Contable, Tributaria, Laboral y Financiera para Mypes y Pymes en todo el Perú.</p>
+                <div class="ed-contact-office">
+                    <h3>Sede Central &amp; Canales</h3>
+                    <p>Contáctenos hoy mismo; un asesor contable analizará la situación fiscal de su negocio sin compromiso.</p>
+                    <p><strong>Atlob Consultores</strong><br>Titular: Joseph Jimmy Mayta Carhuancho<br>RUC: 10722364002</p>
+                    <dl class="ed-contact-details">
+                        <div><dt>Visítenos en Nuestra Oficina</dt><dd>Jr. Mateo Pumacahua N° 355 — Jauja, Junín</dd></div>
+                        <div><dt>Horario de Atención</dt><dd>Lunes a Viernes: 8:30 AM – 6:30 PM<br>Sábados: 9:00 AM – 1:00 PM</dd></div>
+                        <div><dt>Correo Electrónico</dt><dd><a href="mailto:atlobconsultores@gmail.com">atlobconsultores@gmail.com</a></dd></div>
+                        <div><dt>Central Telefónica &amp; WhatsApp</dt><dd><a href="tel:+51940781298">+51 940 781 298</a></dd></div>
+                    </dl>
+                    <a class="ed-contact-whatsapp" href="https://wa.me/51940781298" target="_blank" rel="noopener noreferrer">Conversemos por WhatsApp <span aria-hidden="true">↗</span></a>
+                    <div class="ed-contact-social" aria-label="Redes y publicaciones"><a href="https://wa.me/51940781298" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a><a href="/rss.xml" target="_blank" rel="noopener">RSS Feed</a><a href="/libro-de-reclamaciones.html">Libro de Reclamaciones</a></div>
+                </div>
+            </div>
+            <div class="ed-contact-form reveal" id="formulario">
+                <h3>Solicitud de Asesoría o Cotización</h3>
+                <p class="form-instructions">Complete los campos a continuación. Los campos marcados con (*) son obligatorios.</p>
+                <form id="contactForm" novalidate>
+                <div class="input-row">
+                <div class="input-group" id="group-nombre">
+                <label for="nombre">Nombre y Apellidos *</label>
+                <div class="field-with-icon">
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez Ramos" required autocomplete="name" aria-describedby="err-nombre">
+                </div>
+                <span class="field-error-msg" id="err-nombre" role="alert"></span>
+                </div>
+                <div class="input-group" id="group-telefono">
+                <label for="telefono">Teléfono / WhatsApp *</label>
+                <div class="field-with-icon">
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej. 940 781 298" required autocomplete="tel" aria-describedby="err-telefono">
+                </div>
+                <span class="field-error-msg" id="err-telefono" role="alert"></span>
+                </div>
+                </div>
+
+                <div class="input-row">
+                <div class="input-group" id="group-email">
+                <label for="email">Correo Electrónico *</label>
+                <div class="field-with-icon">
+                <input type="email" id="email" name="email" placeholder="ejemplo@empresa.com" required autocomplete="email" aria-describedby="err-email">
+                </div>
+                <span class="field-error-msg" id="err-email" role="alert"></span>
+                </div>
+                <div class="input-group" id="group-documento">
+                <label for="documento">RUC / DNI *</label>
+                <div class="field-with-icon">
+                <input type="text" id="documento" name="documento" placeholder="RUC 11 dígitos o DNI 8 dígitos" required aria-describedby="err-documento">
+                </div>
+                <span class="field-error-msg" id="err-documento" role="alert"></span>
+                </div>
+                </div>
+
+                <div class="input-group custom-select-clean" id="group-servicio">
+                <label for="servicio">Servicio requerido *</label>
+                <div class="select-wrapper">
+                <select id="servicio" name="servicio" required aria-describedby="err-servicio">
+                <option value="">Seleccione el área de interés...</option>
+                <option value="outsourcing">Outsourcing Contable Integral</option>
+                <option value="tributaria">Asesoría Tributaria y Planificación Fiscal</option>
+                <option value="auditoria">Auditoría Financiera y NIIF</option>
+                <option value="laboral">Gestión Laboral y Planillas (PLAME)</option>
+                <option value="constitucion">Constitución de Empresa MYPE</option>
+                <option value="otro">Otro Requerimiento Específico</option>
+                </select>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </div>
+                <span class="field-error-msg" id="err-servicio" role="alert"></span>
+                </div>
+
+                <div class="input-group">
+                <label for="mensaje">Descripción de la necesidad o caso contable</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Describa brevemente el régimen tributario actual, dudas sobre SUNAT o requerimiento contable..." rows="4"></textarea>
+                </div>
+
+                <!-- Consent checkbox -->
+                <div class="consent-checkbox-row">
+                <input type="checkbox" id="consent-check" name="consent" required aria-describedby="formFeedback">
+                <label for="consent-check">
+                He leído y acepto la <a href="/politica-de-privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> y los <a href="/terminos-y-condiciones.html" target="_blank" rel="noopener">Términos y Condiciones</a>.
+                </label>
+                </div>
+
+                <!-- Honeypot anti-spam -->
+                <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off">
+
+                <button type="submit" class="btn-pill btn-pill--submit" id="btn-enviar">
+                <span>Enviar Solicitud</span>
+                <span class="btn-pill-arrow"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+                </button>
+
+                <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="ed-contact-map reveal">
+            <div class="ed-contact-map-copy">
+                <h3>Nuestras Oficinas en Jauja, Junín</h3>
+                <p>Estamos ubicados en Calle Mateo Pumacahua 355, en Jauja, Junín. Fácil acceso vehicular y peatonal.</p>
+                <a class="ed-resource-text-link" href="https://maps.google.com/?q=Mateo+Pumacahua+355+Jauja+Peru" target="_blank" rel="noopener noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="ed-contact-map-frame">
+                <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3904.38575087311!2d-75.4985!3d-11.7765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDQ2JzM1LjQiUyA3NcKwMjknNTQuNiJX!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe"
+                width="100%"
+                height="380"
+                style="border:0; border-radius: 12px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Mapa de ubicación Consultoría ATLOB Jauja"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+</section>

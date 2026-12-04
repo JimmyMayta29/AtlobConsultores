@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Transporte y carga</title>
+  <desc id="desc">Un camión de carga en una ruta de montaña, con una hoja de control de viajes a su lado.</desc>
+  <rect width="640" height="400" fill="#f5f3ed"/>
+  <path d="M120 130C190 73 362 72 442 142C521 213 465 312 348 327C208 346 95 270 120 130Z" fill="#f2b705" opacity=".19"/>
+  <g fill="none" stroke="#0f3d66" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 162L144 88L204 154L278 103L346 159M91 133L146 145L163 125M226 138L278 149L298 125" opacity=".45"/>
+    <path d="M89 198L333 191L337 288L94 291ZM333 210L389 209L433 252L437 286L336 288M354 225L382 224L408 251L354 253ZM107 212L110 273M126 211L129 272M145 211L148 272M165 210L168 271M184 209L187 271M203 209L206 270"/>
+    <path d="M87 291L86 305L443 300L441 284M418 268L436 268M340 273L352 273"/>
+    <circle cx="149" cy="302" r="23" fill="#f5f3ed"/><circle cx="149" cy="302" r="9"/>
+    <circle cx="373" cy="297" r="23" fill="#f5f3ed"/><circle cx="373" cy="297" r="9"/>
+    <path d="M470 158L559 164L550 291L459 284ZM492 160L493 147L535 149L535 163M485 188L540 193M483 207L529 211M481 227L492 228M480 246L491 247M508 230L536 232M505 249L533 251"/>
+    <path d="M49 342C176 338 268 351 410 335M437 333L560 328" opacity=".3"/>
+  </g>
+  <path d="M508 270L516 278L538 260M248 246L303 244M254 260L304 258" fill="none" stroke="#f2b705" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

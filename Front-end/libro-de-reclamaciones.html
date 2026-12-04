@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Libro de Reclamaciones Virtual — Atlob Consultores (RUC 10722364002). Registra tu reclamo o queja conforme al Código de Protección y Defensa del Consumidor (Ley N° 29571).">
+    <meta name="keywords" content="libro de reclamaciones virtual, Atlob Consultores, INDECOPI, Ley 29571, reclamo, queja">
+    <link rel="canonical" href="https://atlobconsultores.com/libro-de-reclamaciones.html">
+    <title>Libro de Reclamaciones Virtual — Atlob Consultores</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" type="image/png" href="/favicon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Libro de Reclamaciones Virtual — Atlob Consultores">
+    <meta property="og:description" content="Canal oficial de registro de reclamos y quejas de Atlob Consultores conforme al D.S. N° 011-2011-PCM y Ley N° 31435.">
+    <meta property="og:image" content="https://atlobconsultores.com/img/og-preview.png">
+    <meta property="og:url" content="https://atlobconsultores.com/libro-de-reclamaciones.html">
+    <meta property="og:site_name" content="Atlob Consultores">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/editorial.css">
+
+    <script defer src="./js/cookie-consent.js"></script>
+    <script defer src="./js/analytics.js"></script>
+    <script defer src="./js/layout-loader.js"></script>
+    <script defer src="./js/main.js"></script>
+    <script defer src="./js/libro-reclamaciones.js"></script>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div id="header-container"></div>
+
+    <main class="legal-page-container" id="main-content">
+        <section class="legal-hero">
+            <div class="container">
+                <span class="section-label">CÓDIGO DE PROTECCIÓN Y DEFENSA DEL CONSUMIDOR — LEY N° 29571</span>
+                <h1>Libro de Reclamaciones Virtual</h1>
+                <p class="legal-updated">Conforme al D.S. N° 011-2011-PCM, D.S. N° 101-2022-PCM y Ley N° 31435 (Perú)</p>
+            </div>
+        </section>
+
+        <section class="legal-content-section">
+            <div class="container">
+                <div class="company-legal-card" style="margin-bottom: 2rem;">
+                    <h2 style="margin-top: 0; font-size: 1.2rem; color: #0f3d66;">Datos del Proveedor</h2>
+                    <p><strong>Nombre Comercial / Razón Social:</strong> Atlob Consultores — Joseph Jimmy Mayta Carhuancho (Persona Natural con Negocio)</p>
+                    <p><strong>RUC:</strong> 10722364002</p>
+                    <p><strong>Domicilio del Establecimiento:</strong> Jr. Mateo Pumacahua N° 355, Jauja, Junín, Perú.</p>
+                    <p><strong>Fecha de Registro:</strong> <span id="claim-date-display">Cargando fecha...</span></p>
+                </div>
+
+                <div class="ed-contact-form" id="reclamaciones-form-wrap" style="background: #ffffff; padding: 2rem; border-radius: 16px; border: 1px solid #dce5ef; max-width: 880px;">
+                    <h2 style="margin-top: 0; color: #0f3d66;">Hoja de Reclamación Virtual</h2>
+                    <p class="form-instructions">Complete todos los campos marcados con (*). Al finalizar recibirá un código de registro y copia de su constancia.</p>
+
+                    <form id="claimsForm" novalidate>
+                        <h3 style="font-size: 1.05rem; color: #0f3d66; margin: 1.5rem 0 0.75rem;">1. Identificación del Consumidor Reclamante</h3>
+                        <div class="input-row">
+                            <div class="input-group" id="group-claim-nombre">
+                                <label for="claim-nombre">Nombres y Apellidos o Razón Social *</label>
+                                <input type="text" id="claim-nombre" name="nombre" required autocomplete="name" placeholder="Ej. María Torres Quispe" aria-describedby="err-claim-nombre">
+                                <span class="field-error-msg" id="err-claim-nombre" role="alert"></span>
+                            </div>
+                            <div class="input-group" id="group-claim-doc-tipo">
+                                <label for="claim-doc-tipo">Tipo de Documento *</label>
+                                <div class="select-wrapper">
+                                    <select id="claim-doc-tipo" name="docTipo" required>
+                                        <option value="DNI">DNI</option>
+                                        <option value="RUC">RUC</option>
+                                        <option value="CE">Carné de Extranjería</option>
+                                        <option value="PASAPORTE">Pasaporte</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group" id="group-claim-documento">
+                                <label for="claim-documento">Número de Documento *</label>
+                                <input type="text" id="claim-documento" name="documento" required placeholder="Ej. 45678912" aria-describedby="err-claim-documento">
+                                <span class="field-error-msg" id="err-claim-documento" role="alert"></span>
+                            </div>
+                            <div class="input-group" id="group-claim-domicilio">
+                                <label for="claim-domicilio">Domicilio *</label>
+                                <input type="text" id="claim-domicilio" name="domicilio" required autocomplete="street-address" placeholder="Dirección completa, distrito y provincia" aria-describedby="err-claim-domicilio">
+                                <span class="field-error-msg" id="err-claim-domicilio" role="alert"></span>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group" id="group-claim-telefono">
+                                <label for="claim-telefono">Teléfono / Celular *</label>
+                                <input type="tel" id="claim-telefono" name="telefono" required autocomplete="tel" placeholder="Ej. 940 781 298" aria-describedby="err-claim-telefono">
+                                <span class="field-error-msg" id="err-claim-telefono" role="alert"></span>
+                            </div>
+                            <div class="input-group" id="group-claim-email">
+                                <label for="claim-email">Correo Electrónico *</label>
+                                <input type="email" id="claim-email" name="email" required autocomplete="email" placeholder="correo@ejemplo.com" aria-describedby="err-claim-email">
+                                <span class="field-error-msg" id="err-claim-email" role="alert"></span>
+                            </div>
+                        </div>
+
+                        <div class="consent-checkbox-row" style="margin: 0.5rem 0 1rem;">
+                            <input type="checkbox" id="claim-menor" name="esMenor">
+                            <label for="claim-menor">El consumidor es menor de edad (requiere identificación de padre, madre o apoderado).</label>
+                        </div>
+
+                        <div class="input-group" id="group-claim-apoderado" hidden>
+                            <label for="claim-apoderado">Nombre completo y DNI del Padre, Madre o Apoderado *</label>
+                            <input type="text" id="claim-apoderado" name="apoderado" placeholder="Nombre completo y número de DNI" aria-describedby="err-claim-apoderado">
+                            <span class="field-error-msg" id="err-claim-apoderado" role="alert"></span>
+                        </div>
+
+                        <h3 style="font-size: 1.05rem; color: #0f3d66; margin: 1.5rem 0 0.75rem;">2. Identificación del Bien o Servicio Contratado</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="claim-objeto">Tipo *</label>
+                                <div class="select-wrapper">
+                                    <select id="claim-objeto" name="objeto" required>
+                                        <option value="Servicio">Servicio</option>
+                                        <option value="Producto / Bien">Producto / Bien</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="claim-monto">Monto Reclamado (S/)</label>
+                                <input type="number" id="claim-monto" name="monto" min="0" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="input-group" id="group-claim-descripcion-bien">
+                            <label for="claim-descripcion-bien">Descripción del servicio o bien *</label>
+                            <input type="text" id="claim-descripcion-bien" name="descripcionBien" required placeholder="Ej. Servicio de asesoría tributaria mensual" aria-describedby="err-claim-descripcion-bien">
+                            <span class="field-error-msg" id="err-claim-descripcion-bien" role="alert"></span>
+                        </div>
+
+                        <h3 style="font-size: 1.05rem; color: #0f3d66; margin: 1.5rem 0 0.75rem;">3. Detalle de la Reclamación y Pedido del Consumidor</h3>
+                        <div class="input-group" id="group-claim-tipo">
+                            <label for="claim-tipo">Tipo de registro *</label>
+                            <div class="select-wrapper">
+                                <select id="claim-tipo" name="tipoReclamo" required aria-describedby="err-claim-tipo">
+                                    <option value="">Seleccione Reclamo o Queja...</option>
+                                    <option value="Reclamo">RECLAMO — Disconformidad relacionada a los productos o servicios.</option>
+                                    <option value="Queja">QUEJA — Disconformidad no relacionada a los productos o servicios; o malestar respecto a la atención al público.</option>
+                                </select>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </div>
+                            <span class="field-error-msg" id="err-claim-tipo" role="alert"></span>
+                        </div>
+
+                        <div class="input-group" id="group-claim-detalle">
+                            <label for="claim-detalle">Detalle del Reclamo o Queja *</label>
+                            <textarea id="claim-detalle" name="detalle" rows="4" required placeholder="Describa los hechos de forma clara y detallada..." aria-describedby="err-claim-detalle"></textarea>
+                            <span class="field-error-msg" id="err-claim-detalle" role="alert"></span>
+                        </div>
+
+                        <div class="input-group" id="group-claim-pedido">
+                            <label for="claim-pedido">Pedido concreto del consumidor *</label>
+                            <textarea id="claim-pedido" name="pedido" rows="3" required placeholder="Indique qué solución o acción solicita..." aria-describedby="err-claim-pedido"></textarea>
+                            <span class="field-error-msg" id="err-claim-pedido" role="alert"></span>
+                        </div>
+
+                        <div class="consent-checkbox-row">
+                            <input type="checkbox" id="claim-consent" name="consent" required>
+                            <label for="claim-consent">
+                                Declaro que los datos consignados son veraces y acepto la <a href="/politica-de-privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> para la atención de esta hoja de reclamación.
+                            </label>
+                        </div>
+
+                        <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off">
+
+                        <div style="background: #f8fafc; border-left: 4px solid #0f3d66; padding: 1rem; margin: 1.25rem 0; font-size: 0.9rem; color: #334155;">
+                            <p style="margin: 0 0 0.5rem;"><strong>Aviso Legal (D.S. N° 011-2011-PCM y Ley N° 31435):</strong></p>
+                            <p style="margin: 0 0 0.4rem;">• La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+                            <p style="margin: 0;">• El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a <strong>quince (15) días hábiles improrrogables</strong>.</p>
+                        </div>
+
+                        <button type="submit" class="btn-pill btn-pill--submit" id="btn-enviar-reclamo">
+                            <span>Registrar Hoja de Reclamación</span>
+                            <span class="btn-pill-arrow"><i class="fas fa-file-signature" aria-hidden="true"></i></span>
+                        </button>
+
+                        <div class="form-feedback" id="claimFeedback" role="status" aria-live="polite"></div>
+                    </form>
+
+                    <div id="claimReceipt" hidden style="margin-top: 2rem; padding: 1.5rem; border: 2px solid #0f3d66; border-radius: 12px; background: #f8fafc;">
+                        <h3 style="margin-top: 0; color: #0f3d66;">Constancia de Registro — Hoja de Reclamación</h3>
+                        <p><strong>Código de Registro:</strong> <span id="receipt-code"></span></p>
+                        <p><strong>Fecha y Hora (Perú):</strong> <span id="receipt-date"></span></p>
+                        <p><strong>Proveedor:</strong> Atlob Consultores — Joseph Jimmy Mayta Carhuancho (RUC 10722364002)</p>
+                        <p><strong>Consumidor:</strong> <span id="receipt-consumer"></span> (<span id="receipt-doc"></span>)</p>
+                        <p><strong>Tipo:</strong> <span id="receipt-type"></span> — <span id="receipt-subject"></span></p>
+                        <p><strong>Plazo máximo de respuesta:</strong> 15 días hábiles improrrogables (Ley N° 31435) al correo consignado.</p>
+                        <button type="button" class="btn-pill btn-pill--outline" id="btn-print-receipt" style="margin-top: 0.75rem;">
+                            <span><i class="fas fa-print"></i> Imprimir o Guardar Constancia</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+</body>
+</html>

@@ -88,7 +88,7 @@ const sendNewsletter = async (subscribers, articles) => {
     <tr>
       <td style="padding: 20px 0; border-bottom: 1px solid #eee;">
         <h3 style="margin: 0 0 8px; color: #0a2a47; font-size: 18px;">
-          <a href="https://atlob.com/revista/${a.slug}" style="color: #0a2a47; text-decoration: none;">${a.title}</a>
+          <a href="https://atlobconsultores.com/revista/articulo.html?slug=${encodeURIComponent(a.slug)}" style="color: #0a2a47; text-decoration: none;">${a.title}</a>
         </h3>
         <p style="margin: 0; color: #666; font-size: 14px;">${a.excerpt || ''}</p>
       </td>

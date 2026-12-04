@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Empresas de servicios</title>
+  <desc id="desc">Dos personas colaboran alrededor de una mesa con una computadora y documentos de trabajo.</desc>
+  <rect width="640" height="400" fill="#f5f3ed"/>
+  <path d="M162 252C149 191 203 116 278 107C368 96 459 124 472 200C482 265 419 325 332 325C250 325 175 306 162 252Z" fill="#f2b705" opacity=".19"/>
+  <g fill="none" stroke="#0f3d66" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M119 259L511 239L545 260L150 286ZM166 286L151 347M500 264L516 335M217 282L221 326M452 268L445 320"/>
+    <path d="M252 151L359 147L373 231L268 236ZM251 151L267 236L247 247L383 240L373 231"/>
+    <path d="M288 244L329 241M394 232L437 226L466 242L421 251ZM401 240L432 235M455 215L471 212L477 232"/>
+    <path d="M131 117C144 94 170 101 176 119C182 139 170 159 150 160C128 157 121 138 131 117ZM130 111C146 121 163 123 177 118"/>
+    <path d="M112 237C109 189 121 171 144 173C166 172 176 186 186 206L227 221M146 193L158 225L216 237M121 228L161 243M109 247L91 333M158 284L167 341"/>
+    <path d="M458 117C468 95 493 98 502 116C511 137 497 155 480 157C460 155 449 137 458 117ZM456 117C473 121 487 111 494 104"/>
+    <path d="M516 222C515 182 501 169 480 171C460 172 449 191 435 211L404 216M479 191L461 221L419 229M510 230L478 243M528 270L546 339M484 288L474 345"/>
+    <path d="M87 82C109 65 139 61 163 66M158 56L166 67L154 76M501 66L519 75M528 91L537 104"/>
+  </g>
+  <path d="M286 180L324 178M290 195L340 193M293 210L318 208" fill="none" stroke="#f2b705" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 359C278 365 357 367 414 352" fill="none" stroke="#0f3d66" stroke-width="1.5" stroke-linecap="round" opacity=".25"/>
+</svg>

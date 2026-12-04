@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Personas naturales y profesionales independientes</title>
+  <desc id="desc">Una persona organiza sus documentos y recibos sobre un escritorio, junto a una taza y un lápiz.</desc>
+  <rect width="640" height="400" fill="#f5f3ed"/>
+  <path d="M344 65L520 93L493 322L322 297Z" fill="#f2b705" opacity=".23"/>
+  <g fill="none" stroke="#0f3d66" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M181 112C197 87 228 94 237 119C244 144 226 167 205 168C181 167 168 138 181 112ZM176 118C196 121 218 110 225 100"/>
+    <path d="M154 288C152 220 165 183 197 182C225 180 247 207 265 236L306 253M201 206L219 255L287 269M164 263L193 286M169 308L158 354M221 310L234 350"/>
+    <path d="M109 293L329 277L393 302L154 323ZM140 321L128 355M367 305L376 353"/>
+    <path d="M374 91L496 110L466 309L345 290ZM392 123L466 135M387 145L459 157M383 167L440 176M378 191L453 202"/>
+    <path d="M377 220L388 222L386 234L374 232ZM400 225L444 232M372 245L383 247L381 259L370 257M396 250L433 255"/>
+    <path d="M357 83L365 68L501 89L502 108M331 280L325 316L454 335L463 311"/>
+    <path d="M512 269L546 268L545 306C542 319 517 319 514 307ZM547 275C570 267 571 298 546 297M516 251C506 237 527 231 519 216M538 248C528 237 549 226 541 212"/>
+    <path d="M79 101C97 80 126 75 146 84M136 72L149 84L134 94"/>
+    <path d="M556 122L539 194L531 205L529 191L547 119Z"/>
+  </g>
+  <path d="M385 145L440 153M385 222L442 231" fill="none" stroke="#f2b705" stroke-width="6" stroke-linecap="round"/>
+  <path d="M332 354C394 370 477 370 539 351" fill="none" stroke="#0f3d66" stroke-width="1.5" stroke-linecap="round" opacity=".25"/>
+</svg>

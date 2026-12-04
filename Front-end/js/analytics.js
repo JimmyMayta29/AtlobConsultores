@@ -9,11 +9,11 @@
   function canTrack() {
     try {
       const consentStr = localStorage.getItem('atlob_cookie_consent_v1');
-      if (!consentStr) return true; // Default privacy-first basic mode
+      if (!consentStr) return false; // Ley N° 29733: requiere consentimiento previo
       const consent = JSON.parse(consentStr);
-      return consent.analytics !== false;
+      return consent.analytics === true;
     } catch (e) {
-      return true;
+      return false;
     }
   }
 

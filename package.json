@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node Back-end/server.js",
     "start": "node Back-end/server.js",
-    "test:frontend": "node tests/frontend-flow.test.js",
-    "build": "node -e \"console.log('Build complete')\""
+    "test:frontend": "npm run build && node tests/frontend-flow.test.js && node tests/navigation.test.js && node tests/main.test.js && node tests/contact-form.test.js",
+    "build": "node scripts/build-editorial.js"
   },
   "keywords": [
     "atlob",

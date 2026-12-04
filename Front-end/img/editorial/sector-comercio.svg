@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Comercio y pequeños negocios</title>
+  <desc id="desc">Ilustración de línea de una tienda de barrio, con toldo, productos y cajas de mercadería.</desc>
+  <rect width="640" height="400" fill="#f5f3ed"/>
+  <path d="M66 290C47 232 63 142 126 102C190 64 266 83 282 139C302 206 257 294 190 311Z" fill="#f2b705" opacity=".19"/>
+  <g fill="none" stroke="#0f3d66" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 330L386 328M102 181L103 329M351 183L350 327M104 130L350 131L373 184L82 181Z"/>
+    <path d="M114 131L106 181M159 131L157 182M205 131L207 183M252 131L258 183M302 131L310 183"/>
+    <path d="M82 182C84 207 107 212 130 184C137 210 160 210 178 184C186 213 210 209 227 185C239 213 260 209 277 185C288 215 312 210 327 185C341 213 364 210 373 184"/>
+    <path d="M126 232L193 232L193 328M126 233L127 329M224 228L324 230L324 287L224 286Z"/>
+    <path d="M237 273L237 247L251 246L253 273M273 274L274 242L290 243L291 274M310 274L309 256"/>
+    <path d="M178 280L178 292M431 268L485 249L541 270L488 290ZM431 268L432 325L489 346L488 290M541 270L540 327L489 346M485 250L487 277"/>
+    <path d="M454 232L500 216L544 233L499 249ZM454 232L455 258M544 234L543 259M500 217L500 241"/>
+    <path d="M408 156C444 134 489 136 522 164M511 147L524 164L505 167"/>
+  </g>
+  <path d="M130 105C184 96 242 96 300 104" fill="none" stroke="#f2b705" stroke-width="9" stroke-linecap="round"/>
+  <path d="M405 354C451 360 512 361 558 348" fill="none" stroke="#0f3d66" stroke-width="1.5" stroke-linecap="round" opacity=".25"/>
+</svg>

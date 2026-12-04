@@ -32,6 +32,14 @@ const subscribe = async (req, res, next) => {
     // Check if already subscribed
     const existing = await Subscriber.findOne({ where: { email } });
     if (existing) {
+      if (existing.status === 'unsubscribed') {
+        await existing.update({ status: 'active', source });
+        return res.status(200).json({
+          success: true,
+          alreadySubscribed: false,
+          message: '¡Tu suscripción ha sido reactivada! Volverás a recibir nuestras actualizaciones tributarias y contables.',
+        });
+      }
       return res.status(200).json({
         success: true,
         alreadySubscribed: true,
@@ -73,7 +81,9 @@ const subscribe = async (req, res, next) => {
             </div>
           </div>
           <div style="background: #f8fafc; padding: 15px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
-            © 2026 Consultoría ATLOB — Jauja, Junín, Perú.<br>Recibes este correo porque te suscribiste desde nuestro sitio web oficial.
+            © 2026 Atlob Consultores — Joseph Jimmy Mayta Carhuancho (RUC 10722364002) · Jauja, Junín, Perú.<br>
+            Recibes este correo porque te suscribiste desde <a href="https://atlobconsultores.com" style="color: #0a2a47;">atlobconsultores.com</a>. 
+            Puedes <a href="https://atlobconsultores.com/api/newsletter/unsubscribe?email=${encodeURIComponent(email)}" style="color: #0a2a47;">cancelar tu suscripción</a> en cualquier momento.
           </div>
         </div>
       `,
@@ -109,7 +119,44 @@ const getSubscribers = async (req, res, next) => {
   }
 };
 
+/**
+ * Unsubscribe an email from the newsletter (Ley N° 28493 & Ley N° 29733)
+ * GET/POST /api/newsletter/unsubscribe
+ */
+const unsubscribe = async (req, res, next) => {
+  try {
+    const rawEmail = (req.body && req.body.email) || (req.query && req.query.email);
+    if (!rawEmail || typeof rawEmail !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'Debe proporcionar un correo electrónico válido.',
+      });
+    }
+
+    const email = rawEmail.trim().toLowerCase();
+    const existing = await Subscriber.findOne({ where: { email } });
+    if (existing && existing.status !== 'unsubscribed') {
+      await existing.update({ status: 'unsubscribed' });
+      logger.info(`📧 Suscripción cancelada: ${email}`);
+    }
+
+    if (req.method === 'GET' && req.accepts('html')) {
+      return res.status(200).send(
+        '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Suscripción cancelada — Atlob Consultores</title></head><body style="font-family:sans-serif;max-width:560px;margin:60px auto;padding:20px;text-align:center;"><h1>Suscripción cancelada</h1><p>Tu correo ha sido retirado de la lista del Boletín Tributario de Atlob Consultores.</p><p><a href="https://atlobconsultores.com">Volver a atlobconsultores.com</a></p></body></html>'
+      );
+    }
+
+    return res.json({
+      success: true,
+      message: 'Tu suscripción ha sido cancelada correctamente.',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   subscribe,
+  unsubscribe,
   getSubscribers,
 };
