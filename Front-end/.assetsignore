@@ -1,0 +1,10 @@
+# Excluir archivos fuente, respaldos y utilidades internas del despliegue público en Cloudflare
+.backup/
+gestor_revista/
+scss/
+iconos/_originals_backup/
+revista/post-template.html
+*.map
+*.bak
+*.py
+*.md
