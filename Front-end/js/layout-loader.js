@@ -128,9 +128,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateRoute() {
       if (isHome) setCurrent(keyForSection(window.location.hash.slice(1)));
-      else if (/\/servicios\.html$/.test(window.location.pathname)) setCurrent("servicios");
-      else if (/\/nosotros\.html$/.test(window.location.pathname)) setCurrent("nosotros");
-      else if (/\/contacto\.html$/.test(window.location.pathname)) setCurrent("contacto");
+      else if (/\/servicios(?:\.html)?$/.test(window.location.pathname)) setCurrent("servicios");
+      else if (/\/nosotros(?:\.html)?$/.test(window.location.pathname)) setCurrent("nosotros");
+      else if (/\/contacto(?:\.html)?$/.test(window.location.pathname)) setCurrent("contacto");
       else if (window.location.pathname.includes("/revista/") || document.querySelector(".article-view")) setCurrent("recursos");
     }
 
