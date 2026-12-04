@@ -1,6 +1,17 @@
 {
-  "name": "atlob-consultores",
+  "name": "atlob-consultores-web",
   "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "atlobconsultores.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.atlobconsultores.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./Front-end",
     "html_handling": "auto-trailing-slash",

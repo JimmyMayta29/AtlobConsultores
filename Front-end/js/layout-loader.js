@@ -57,6 +57,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initialize Newsletter subscription form
     initNewsletterForm();
+
+    // Bind cookie preferences trigger (CSP-safe without inline onclick)
+    document.querySelectorAll("[data-open-cookie-settings]").forEach(trigger => {
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (window.atlobCookieConsent) window.atlobCookieConsent.openSettings();
+      });
+    });
   });
 
   function initSiteNavigation() {

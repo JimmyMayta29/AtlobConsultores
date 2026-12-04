@@ -175,36 +175,10 @@
     <!-- Footer (loaded dynamically) -->
     <div id="footer-container"></div>
 
-    <!-- Script carga de layout -->
-    <script src="./js/cookie-consent.js"></script>
-    <script src="./js/layout-loader.js"></script>
-    <script>
-        // Progress bar for reading
-        const updateReadingProgress = () => {
-            const article = document.querySelector('.article-body');
-            if(!article) return;
-            const scrollTop = window.scrollY - article.offsetTop;
-            const docHeight = article.scrollHeight - window.innerHeight + 200;
-            let progress = 0;
-            if (scrollTop > 0) {
-                progress = (scrollTop / docHeight) * 100;
-            }
-            if(progress > 100) progress = 100;
-            if(progress < 0) progress = 0;
-            document.body.style.setProperty('--scroll-reading', progress + '%');
-        };
-        window.addEventListener("scroll", updateReadingProgress, { passive: true });
-
-        // Add a reading progress bar dynamically to body
-        const progressBar = document.createElement('div');
-        progressBar.style.position = 'fixed';
-        progressBar.style.top = '0';
-        progressBar.style.left = '0';
-        progressBar.style.height = '4px';
-        progressBar.style.background = 'var(--amarillo-acento)';
-        progressBar.style.zIndex = '999999';
-        progressBar.style.width = 'var(--scroll-reading, 0%)';
-        document.body.appendChild(progressBar);
-    </script>
+    <!-- Script carga de layout y progreso de lectura -->
+    <script defer src="./js/cookie-consent.js"></script>
+    <script defer src="./js/analytics.js"></script>
+    <script defer src="./js/layout-loader.js"></script>
+    <script defer src="./js/reading-progress.js"></script>
 </body>
 </html>

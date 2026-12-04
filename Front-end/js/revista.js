@@ -50,16 +50,26 @@ function normalizeStr(str) {
  * Resalta las coincidencias de búsqueda en un texto
  */
 function highlightText(text, query) {
-    if (!text || !query) return text || '';
-    const cleanQuery = query.trim();
-    if (!cleanQuery) return text;
+    const safeText = escapeHtml(text || '');
+    if (!safeText || !query) return safeText;
+    const cleanQuery = escapeHtml(query.trim());
+    if (!cleanQuery) return safeText;
     try {
         const escaped = cleanQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const regex = new RegExp(`(${escaped})`, 'gi');
-        return text.replace(regex, '<mark class="search-highlight">$1</mark>');
+        return safeText.replace(regex, '<mark class="search-highlight">$1</mark>');
     } catch (e) {
-        return text;
+        return safeText;
     }
+}
+
+function sanitizeArticleHtml(html) {
+    if (!html) return '';
+    return String(html)
+        .replace(/<\s*(script|iframe|object|embed|form|style)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+        .replace(/<\s*(script|iframe|object|embed)[^>]*\/?>/gi, '')
+        .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/(href|src)\s*=\s*(['"])\s*javascript:[^'"]*\2/gi, '$1="#"');
 }
 
 /**
@@ -170,18 +180,18 @@ function renderFeaturedArticle(featured) {
                 </div>
                 <div class="featured-content">
                     <div class="featured-badges-row">
-                        <span class="post-category-badge">DESTACADO: ${catName}</span>
+                        <span class="post-category-badge">DESTACADO: ${escapeHtml(catName)}</span>
                         <span class="reading-time-badge"><i class="far fa-clock"></i> ${readTime} min de lectura</span>
                     </div>
-                    <h2>${featured.title}</h2>
-                    <p>${featured.excerpt || 'Revisa este análisis normativo y técnico elaborado por el equipo de Consultoría ATLOB.'}</p>
+                    <h2>${escapeHtml(featured.title)}</h2>
+                    <p>${escapeHtml(featured.excerpt || 'Revisa este análisis normativo y técnico elaborado por el equipo de Atlob Consultores.')}</p>
                     
                     <div class="featured-author-cta-row">
                         <div class="post-author-mini">
                             <img src="${authorAvatar}" alt="Foto de ${escapeHtml(authorName)}" class="author-mini-img" loading="lazy">
                             <span>Por <strong>${escapeHtml(authorName)}</strong></span>
                         </div>
-                        <a href="articulo.html?slug=${featured.slug}" class="btn-pill">
+                        <a href="articulo.html?slug=${encodeURIComponent(featured.slug)}" class="btn-pill">
                             <span>Leer artículo</span>
                             <span class="btn-pill-arrow"><i class="fas fa-arrow-right"></i></span>
                         </a>
@@ -327,16 +337,18 @@ function applyFiltersAndRender() {
 
         const displayTitle = normalizedQuery 
             ? highlightText(article.title, currentSearchQuery) 
-            : article.title;
+            : escapeHtml(article.title);
 
         const displayExcerpt = normalizedQuery 
             ? highlightText(article.excerpt || '', currentSearchQuery) 
-            : (article.excerpt || '');
+            : escapeHtml(article.excerpt || '');
+        const safeSlug = encodeURIComponent(article.slug || '');
+        const safeCat = escapeHtml(catName);
 
         return `
-            <article class="magazine-post-card reveal from-bottom" data-category="${catName}">
+            <article class="magazine-post-card reveal from-bottom" data-category="${safeCat}">
                 <div class="post-card-img">
-                    <span class="post-category-badge">${catName}</span>
+                    <span class="post-category-badge">${safeCat}</span>
                     <span class="post-reading-time-pill" title="Tiempo estimado de lectura">
                         <i class="far fa-clock"></i> ${readTime} min
                     </span>
@@ -350,19 +362,19 @@ function applyFiltersAndRender() {
                     </div>
 
                     <h3 class="post-title">
-                        <a href="articulo.html?slug=${article.slug}">${displayTitle}</a>
+                        <a href="articulo.html?slug=${safeSlug}">${displayTitle}</a>
                     </h3>
 
                     <p class="post-excerpt">${displayExcerpt}</p>
 
                     <!-- Author Row with Avatar and Bio Link -->
                     <div class="post-card-footer">
-                        <a href="articulo.html?slug=${article.slug}#autor" class="card-author-link" title="Ver perfil del autor">
+                        <a href="articulo.html?slug=${safeSlug}#autor" class="card-author-link" title="Ver perfil del autor">
                             <img src="${authorAvatar}" alt="Foto de ${escapeHtml(authorName)}" class="author-avatar-img" loading="lazy">
                             <span class="author-name-text">${escapeHtml(authorName)}</span>
                         </a>
 
-                        <a href="articulo.html?slug=${article.slug}" class="post-read-more">
+                        <a href="articulo.html?slug=${safeSlug}" class="post-read-more">
                             <span>Leer</span>
                             <i class="fas fa-long-arrow-alt-right"></i>
                         </a>
@@ -443,7 +455,8 @@ async function renderSingleArticle() {
         
         // Rellenar cabecera
         const header = document.querySelector('.article-header');
-        const bgImg = atlobApi.resolveImageUrl(article.featuredImage || article.thumbnailImage);
+        const rawBgImg = atlobApi.resolveImageUrl(article.featuredImage || article.thumbnailImage);
+        const bgImg = /^(\/|https:\/\/)/.test(rawBgImg) ? rawBgImg.replace(/['"()\\]/g, '') : '/img/tech_cloud_1775951834123.png';
         header.style.backgroundImage = `linear-gradient(rgba(10, 42, 71, 0.8), rgba(10, 42, 71, 0.9)), url('${bgImg}')`;
         
         const catName = article.category ? article.category.name : 'GENERAL';
@@ -475,8 +488,8 @@ async function renderSingleArticle() {
             metaSpans[2].innerHTML = `<i class="far fa-user"></i> <a href="#autor" style="color:inherit; text-decoration: underline;">${escapeHtml(authorName)}</a>`;
         }
 
-        // Rellenar contenido (el backend envía el markdown renderizado en 'contentHtml')
-        const bodyContent = article.contentHtml || article.content;
+        // Rellenar contenido sanitizado contra XSS
+        const bodyContent = sanitizeArticleHtml(article.contentHtml || article.content);
 
         // Author Biography Profile Card appended to article body
         const authorProfileHTML = `
